@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speech2text"
+version = "0.1.0"
+description = "Listen to a microphone and print recognized speech as text"
+requires-python = ">=3.10"
+dependencies = [
+    "vosk",
+    "sounddevice",
+    "faster-whisper",
+    "av<17",  # faster-whisper 1.2.1 breaks on newer PyAV (metadata_errors)
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+ml = ["torch", "nicegui"]
+
+[project.scripts]
+speech2text = "speech2text.cli:main"
+lyrics = "speech2text.lyrics.cli:main"
+nextword-train = "nextword.train_cli:main"
+nextword-ngram = "nextword.ngram_cli:main"
+nextword-ui = "nextword.ui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
